@@ -13,7 +13,9 @@ import {
 import { personalInfo, socialLinks } from '../../data/personal';
 import { getSafeUrl } from '../../utils/safeUrl';
 import Button from '../ui/Button';
+import Reveal from '../ui/Reveal';
 import SectionHeading from '../ui/SectionHeading';
+import SpotlightCard from '../ui/SpotlightCard';
 
 const socialIconMap: Record<string, ReactNode> = {
   FaGithub: <FaGithub className="text-lg" />,
@@ -40,11 +42,14 @@ export default function Contact() {
     <section id="contact" className="section-container relative">
       <div className="pointer-events-none absolute bottom-0 right-0 -z-10 h-96 w-96 rounded-full bg-primary-500/10 blur-[120px]" />
 
-      <SectionHeading title="Get In Touch" subtitle="Let's collaborate" />
+      <Reveal>
+        <SectionHeading title="Get In Touch" subtitle="Let's collaborate" />
+      </Reveal>
 
       <div className="mx-auto mt-10 grid max-w-5xl gap-6 lg:grid-cols-2">
         {/* Contact Info Bento */}
-        <div className="bento-card relative overflow-hidden rounded-3xl p-7 sm:p-8">
+        <Reveal delayMs={60}>
+          <SpotlightCard className="h-full overflow-hidden rounded-3xl p-7 sm:p-8">
           <div className="absolute left-0 top-0 h-1 w-full bg-linear-to-r from-primary-500 to-accent-400" />
           <div className="pointer-events-none absolute -bottom-8 -right-8 text-9xl text-surface-200 opacity-15 dark:text-surface-700">
             <FaPaperPlane />
@@ -141,10 +146,12 @@ export default function Contact() {
               </div>
             </div>
           </div>
-        </div>
+        </SpotlightCard>
+        </Reveal>
 
         {/* Quick Actions Bento */}
-        <div className="bento-card flex flex-col justify-between rounded-3xl p-7 sm:p-8">
+        <Reveal delayMs={120}>
+          <SpotlightCard className="flex h-full flex-col justify-between rounded-3xl p-7 sm:p-8">
           <div>
             <h3 className="mb-3 font-display text-2xl font-bold text-surface-900 dark:text-white">
               Quick Actions
@@ -195,7 +202,8 @@ export default function Contact() {
               })}
             </div>
           </div>
-        </div>
+        </SpotlightCard>
+        </Reveal>
       </div>
     </section>
   );

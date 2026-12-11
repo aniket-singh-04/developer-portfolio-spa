@@ -5,7 +5,9 @@ import { personalInfo } from "../../data/personal";
 import type { Certificate } from "../../types";
 import { getSafeUrl } from "../../utils/safeUrl";
 import Button from "../ui/Button";
+import Reveal from "../ui/Reveal";
 import SectionHeading from "../ui/SectionHeading";
+import SpotlightCard from "../ui/SpotlightCard";
 
 export default function Certificates() {
   const [selectedCert, setSelectedCert] = useState<Certificate | null>(null);
@@ -27,7 +29,9 @@ export default function Certificates() {
       className="relative border-y border-surface-200/70 bg-surface-100/40 dark:border-white/6 dark:bg-white/2"
     >
       <div className="section-container">
-        <SectionHeading title="Certifications" subtitle="Verified credentials" />
+        <Reveal>
+          <SectionHeading title="Certifications" subtitle="Verified credentials" />
+        </Reveal>
 
         {profileCertificates.length === 0 ? (
           <div className="bento-card mx-auto max-w-3xl rounded-3xl p-8 text-center">
@@ -54,57 +58,58 @@ export default function Certificates() {
           </div>
         ) : (
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {profileCertificates.map((cert) => (
-              <div
-                key={cert.id}
-                onClick={() => setSelectedCert(cert)}
-                className="bento-card group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary-400/50"
-              >
-                <div className="absolute left-0 top-0 h-1 w-full bg-linear-to-r from-primary-500 to-accent-400 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+            {profileCertificates.map((cert, idx) => (
+              <Reveal key={cert.id} delayMs={idx * 45}>
+                <SpotlightCard
+                  onClick={() => setSelectedCert(cert)}
+                  className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl p-6 transition-transform duration-300 hover:-translate-y-1 hover:border-primary-400/50"
+                >
+                  <div className="absolute left-0 top-0 h-1 w-full bg-linear-to-r from-primary-500 to-accent-400 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
-                <div className="mb-4 flex items-start justify-between gap-3">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-primary-500/20 bg-primary-500/10 text-primary-600 transition-transform duration-300 group-hover:scale-110 dark:text-accent-400">
-                    <FaAward className="text-lg" />
+                  <div className="mb-4 flex items-start justify-between gap-3">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-primary-500/20 bg-primary-500/10 text-primary-600 transition-transform duration-300 group-hover:scale-110 dark:text-accent-400">
+                      <FaAward className="text-lg" />
+                    </div>
+
+                    {cert.documentUrl && (
+                      <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">
+                        <FaFilePdf className="text-[10px]" />
+                        PDF
+                      </span>
+                    )}
                   </div>
 
-                  {cert.documentUrl && (
-                    <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">
-                      <FaFilePdf className="text-[10px]" />
-                      PDF
+                  <div className="mb-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-primary-600 dark:text-accent-400">
+                    {cert.category}
+                  </div>
+
+                  <h3 className="mb-2 font-display text-lg font-bold leading-snug text-surface-900 transition-colors group-hover:text-primary-500 dark:text-white">
+                    {cert.title}
+                  </h3>
+
+                  <p className="mb-4 text-xs leading-relaxed text-surface-500 dark:text-surface-400">
+                    Issued by {cert.issuer}
+                  </p>
+
+                  <div className="mt-auto flex items-center justify-between border-t border-surface-200/70 pt-4 dark:border-white/8">
+                    <span className="font-mono text-xs font-medium text-surface-500 dark:text-surface-400">
+                      {cert.date}
                     </span>
-                  )}
-                </div>
 
-                <div className="mb-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-primary-600 dark:text-accent-400">
-                  {cert.category}
-                </div>
-
-                <h3 className="mb-2 font-display text-lg font-bold leading-snug text-surface-900 transition-colors group-hover:text-primary-500 dark:text-white">
-                  {cert.title}
-                </h3>
-
-                <p className="mb-4 text-xs leading-relaxed text-surface-500 dark:text-surface-400">
-                  Issued by {cert.issuer}
-                </p>
-
-                <div className="mt-auto flex items-center justify-between border-t border-surface-200/70 pt-4 dark:border-white/8">
-                  <span className="font-mono text-xs font-medium text-surface-500 dark:text-surface-400">
-                    {cert.date}
-                  </span>
-
-                  <button
-                    type="button"
-                    aria-label={`View certificate ${cert.title}`}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setSelectedCert(cert);
-                    }}
-                    className="font-mono text-xs font-semibold text-primary-600 transition-colors hover:text-accent-500 dark:text-accent-400"
-                  >
-                    Details →
-                  </button>
-                </div>
-              </div>
+                    <button
+                      type="button"
+                      aria-label={`View certificate ${cert.title}`}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setSelectedCert(cert);
+                      }}
+                      className="font-mono text-xs font-semibold text-primary-600 transition-colors hover:text-accent-500 dark:text-accent-400"
+                    >
+                      Details →
+                    </button>
+                  </div>
+                </SpotlightCard>
+              </Reveal>
             ))}
           </div>
         )}
