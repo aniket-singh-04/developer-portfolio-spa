@@ -1,14 +1,31 @@
-import { FaGraduationCap } from 'react-icons/fa';
+import { FaBookOpen, FaGraduationCap } from 'react-icons/fa';
 import { profileEducation } from '../../data/profileEducation';
 import Reveal from '../ui/Reveal';
 import SectionHeading from '../ui/SectionHeading';
 import SpotlightCard from '../ui/SpotlightCard';
 
+const courseworkMap: Record<number, string[]> = {
+  1: [
+    'Data Structures & Algorithms',
+    'Operating Systems',
+    'Computer Networks',
+    'DBMS & SQL',
+    'Cloud & DevOps',
+    'AI & Machine Learning',
+  ],
+  2: ['Mathematics', 'Physics', 'Chemistry', 'Computer Studies'],
+};
+
+const progressPercentMap: Record<number, { label: string; width: string }> = {
+  1: { label: '8.13 / 10 CGPA', width: 'w-[81.3%]' },
+  2: { label: '81.4% Aggregate', width: 'w-[81.4%]' },
+};
+
 export default function ProfileEducationSection() {
   return (
     <section id="education" className="section-container">
       <Reveal>
-        <SectionHeading title="Education" subtitle="Academic foundation" />
+        <SectionHeading title="Education" subtitle="Academic foundation & coursework" />
       </Reveal>
 
       <div className="relative mx-auto mt-12 max-w-5xl">
@@ -17,6 +34,8 @@ export default function ProfileEducationSection() {
         <div className="space-y-10">
           {profileEducation.map((item, index) => {
             const isEven = index % 2 === 0;
+            const coursework = courseworkMap[item.id] ?? [];
+            const scoreBar = progressPercentMap[item.id];
 
             return (
               <Reveal key={item.id} delayMs={index * 90}>
@@ -53,7 +72,7 @@ export default function ProfileEducationSection() {
                         {item.degree}
                       </h3>
 
-                      <div className="mb-3 flex flex-wrap items-center gap-2 text-sm font-medium text-surface-600 dark:text-surface-300">
+                      <div className="mb-2.5 flex flex-wrap items-center gap-2 text-sm font-medium text-surface-600 dark:text-surface-300">
                         <FaGraduationCap className="text-primary-500" />
                         <span>{item.institution}</span>
                       </div>
@@ -62,9 +81,42 @@ export default function ProfileEducationSection() {
                         {item.specialization}
                       </p>
 
-                      <p className="text-sm leading-relaxed text-surface-600 dark:text-surface-400">
+                      {scoreBar && (
+                        <div className="mb-4 rounded-xl border border-surface-200/80 bg-surface-50/80 p-3 dark:border-white/8 dark:bg-white/4">
+                          <div className="mb-1.5 flex items-center justify-between font-mono text-[10px] font-semibold text-surface-500 dark:text-surface-400">
+                            <span>ACADEMIC SCORE</span>
+                            <span className="text-emerald-600 dark:text-emerald-400">{scoreBar.label}</span>
+                          </div>
+                          <div className="h-1.5 w-full overflow-hidden rounded-full bg-surface-200 dark:bg-white/10">
+                            <div
+                              className={`h-full rounded-full bg-linear-to-r from-primary-500 to-emerald-400 ${scoreBar.width}`}
+                            />
+                          </div>
+                        </div>
+                      )}
+
+                      <p className="mb-4 text-sm leading-relaxed text-surface-600 dark:text-surface-400">
                         {item.description}
                       </p>
+
+                      {coursework.length > 0 && (
+                        <div className="border-t border-surface-200/70 pt-3.5 dark:border-white/8">
+                          <div className="mb-2 inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-surface-500">
+                            <FaBookOpen className="text-primary-500" />
+                            Key Coursework
+                          </div>
+                          <div className="flex flex-wrap gap-1.5">
+                            {coursework.map((course) => (
+                              <span
+                                key={course}
+                                className="rounded-md border border-surface-200/70 bg-surface-100/80 px-2 py-0.5 font-mono text-[10px] font-medium text-surface-700 dark:border-white/8 dark:bg-white/5 dark:text-surface-300"
+                              >
+                                {course}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      )}
                     </SpotlightCard>
                   </div>
                 </div>

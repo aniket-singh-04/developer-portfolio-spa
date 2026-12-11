@@ -11,7 +11,7 @@ import {
   FaPhoneAlt,
 } from 'react-icons/fa';
 import { personalInfo, socialLinks } from '../../data/personal';
-import { getSafeUrl } from '../../utils/safeUrl';
+import { getSafeTelUrl, getSafeUrl } from '../../utils/safeUrl';
 import Button from '../ui/Button';
 import Reveal from '../ui/Reveal';
 import SectionHeading from '../ui/SectionHeading';
@@ -25,6 +25,8 @@ const socialIconMap: Record<string, ReactNode> = {
 
 export default function Contact() {
   const [copiedField, setCopiedField] = useState<'email' | 'phone' | null>(null);
+  const safeEmailHref = getSafeUrl(`mailto:${personalInfo.email}`) ?? '#';
+  const safePhoneHref = getSafeTelUrl(personalInfo.phone) ?? '#';
 
   const handleCopy = async (value: string, field: 'email' | 'phone') => {
     try {
@@ -74,7 +76,7 @@ export default function Contact() {
                     Email
                   </h4>
                   <a
-                    href={`mailto:${personalInfo.email}`}
+                    href={safeEmailHref}
                     className="block truncate text-sm font-semibold text-surface-900 transition-colors hover:text-primary-500 dark:text-white sm:text-base"
                   >
                     {personalInfo.email}
@@ -108,7 +110,7 @@ export default function Contact() {
                     Phone
                   </h4>
                   <a
-                    href="tel:+918601442061"
+                    href={safePhoneHref}
                     className="block truncate text-sm font-semibold text-surface-900 transition-colors hover:text-primary-500 dark:text-white sm:text-base"
                   >
                     {personalInfo.phone}
@@ -161,7 +163,7 @@ export default function Contact() {
             </p>
 
             <div className="flex flex-wrap gap-3">
-              <Button href={`mailto:${personalInfo.email}`} icon={<FaPaperPlane className="text-sm" />}>
+              <Button href={safeEmailHref} icon={<FaPaperPlane className="text-sm" />}>
                 Send Email
               </Button>
               <Button href={personalInfo.resumeLink} variant="secondary" download>

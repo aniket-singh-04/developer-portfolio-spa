@@ -1,6 +1,7 @@
 import { FaGithub, FaLinkedin, FaTwitter, FaEnvelope, FaHeart, FaArrowUp } from 'react-icons/fa';
 import { SiLeetcode, SiKaggle } from 'react-icons/si';
 import { socialLinks, personalInfo } from '../../data/personal';
+import { getSafeUrl } from '../../utils/safeUrl';
 
 const iconMap: Record<string, React.ReactNode> = {
   FaGithub: <FaGithub />,
@@ -37,23 +38,28 @@ export default function Footer() {
 
           {/* Center - Social Links */}
           <div className="flex items-center gap-3">
-            {socialLinks.slice(0, 4).map((link) => (
-              <a
-                key={link.platform}
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-10 h-10 rounded-xl flex items-center justify-center
-                  bg-surface-100 dark:bg-surface-800 border border-surface-200 dark:border-surface-700
-                  text-surface-500 dark:text-surface-400 shadow-sm
-                  hover:bg-primary-500 hover:text-white hover:border-primary-500
-                  dark:hover:bg-primary-500 dark:hover:text-white dark:hover:border-primary-500
-                  transition-all duration-200"
-                title={link.platform}
-              >
-                {iconMap[link.icon]}
-              </a>
-            ))}
+            {socialLinks.slice(0, 4).map((link) => {
+              const safeHref = getSafeUrl(link.url) ?? '#';
+              const isHttp = safeHref.startsWith('http');
+
+              return (
+                <a
+                  key={link.platform}
+                  href={safeHref}
+                  target={isHttp ? '_blank' : undefined}
+                  rel={isHttp ? 'noopener noreferrer' : undefined}
+                  className="w-10 h-10 rounded-xl flex items-center justify-center
+                    bg-surface-100 dark:bg-surface-800 border border-surface-200 dark:border-surface-700
+                    text-surface-500 dark:text-surface-400 shadow-sm
+                    hover:bg-primary-500 hover:text-white hover:border-primary-500
+                    dark:hover:bg-primary-500 dark:hover:text-white dark:hover:border-primary-500
+                    transition-all duration-200"
+                  title={link.platform}
+                >
+                  {iconMap[link.icon]}
+                </a>
+              );
+            })}
           </div>
 
           {/* Right - Back to top */}

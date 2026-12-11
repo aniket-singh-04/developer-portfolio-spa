@@ -1,12 +1,21 @@
 import type { MouseEvent } from 'react';
-import { FaArrowRight, FaEnvelope, FaGithub, FaLinkedin } from 'react-icons/fa';
+import {
+  FaArrowRight,
+  FaDownload,
+  FaEnvelope,
+  FaEye,
+  FaGithub,
+  FaLayerGroup,
+  FaLinkedin,
+} from 'react-icons/fa';
 import { personalInfo, socialLinks } from '../../data/personal';
 import { getSafeUrl } from '../../utils/safeUrl';
-import Button from '../ui/Button';
 import InteractiveTerminal from '../ui/InteractiveTerminal';
 
 const githubLink = getSafeUrl(socialLinks.find((link) => link.platform === 'GitHub')?.url) ?? '#';
 const linkedinLink = getSafeUrl(socialLinks.find((link) => link.platform === 'LinkedIn')?.url) ?? '#';
+const safeEmailHref = getSafeUrl(`mailto:${personalInfo.email}`) ?? '#';
+const safeResumeUrl = getSafeUrl(personalInfo.resumeLink);
 
 const stackTicker = [
   'AWS EC2 & VPC',
@@ -69,17 +78,46 @@ export default function ProfileHero() {
             K3s + ArgoCD, and building TypeScript &amp; Node.js backend systems.
           </p>
 
-          <div className="mb-7 flex flex-wrap items-center justify-center gap-3.5 md:justify-start">
-            <Button
+          {/* Optimized Explore Projects + Resume View/Download Group */}
+          <div className="mb-7 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center md:justify-start">
+            <a
               href="#projects"
               onClick={scrollToProjects}
-              icon={<FaArrowRight className="text-xs" />}
+              className="group inline-flex items-center justify-center gap-2.5 rounded-xl bg-linear-to-r from-primary-600 via-primary-500 to-accent-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-primary-500/25 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary-500/35 active:scale-[0.98]"
             >
-              Explore Projects
-            </Button>
-            <Button href={personalInfo.resumeLink} variant="secondary" download>
-              Download Resume
-            </Button>
+              <FaLayerGroup className="text-xs opacity-90" />
+              <span>Explore Projects</span>
+              <FaArrowRight className="text-xs transition-transform duration-300 group-hover:translate-x-1" />
+            </a>
+
+            {safeResumeUrl && (
+              <div
+                role="group"
+                aria-label="Resume actions"
+                className="bento-card inline-flex items-center justify-center overflow-hidden rounded-xl p-1"
+              >
+                <a
+                  href={safeResumeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold text-surface-800 transition-colors hover:bg-primary-500/10 hover:text-primary-600 dark:text-surface-100 dark:hover:text-accent-400 sm:flex-initial sm:text-sm"
+                >
+                  <FaEye className="text-xs text-primary-500 dark:text-accent-400" />
+                  <span>View Resume</span>
+                </a>
+                <span className="mx-0.5 h-5 w-px bg-surface-200 dark:bg-white/10" aria-hidden="true" />
+                <a
+                  href={safeResumeUrl}
+                  download="Aniket_Singh_Resume.pdf"
+                  aria-label="Download Resume PDF"
+                  title="Download Resume PDF"
+                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold text-surface-600 transition-colors hover:bg-primary-500/10 hover:text-primary-600 dark:text-surface-300 dark:hover:text-accent-400 sm:flex-initial sm:text-sm"
+                >
+                  <FaDownload className="text-xs" />
+                  <span>Download</span>
+                </a>
+              </div>
+            )}
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-2.5 md:justify-start">
@@ -102,7 +140,7 @@ export default function ProfileHero() {
               LinkedIn
             </a>
             <a
-              href={`mailto:${personalInfo.email}`}
+              href={safeEmailHref}
               className="bento-card inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold text-surface-700 transition-all hover:-translate-y-0.5 hover:border-primary-400/50 hover:text-primary-600 dark:text-surface-200 dark:hover:text-accent-400"
             >
               <FaEnvelope className="text-xs text-accent-500" />

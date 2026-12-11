@@ -58,7 +58,7 @@ export const profileCertificates: Certificate[] = [
   },
   {
     id: 4,
-    title: 'DSA Hackthon',
+    title: 'DSA Hackathon',
     issuer: 'IES University',
     date: '4 Jan 2026',
     credentialId: 'IES S.No - 36',
@@ -67,8 +67,8 @@ export const profileCertificates: Certificate[] = [
   },
   {
     id: 5,
-    title: 'TECHNOVISION',
-    issuer: 'MADHYANCHAL PROFESSIONAL UNIVERSITY',
+    title: 'Technovision',
+    issuer: 'Madhyanchal Professional University',
     date: '8 May 2026',
     credentialId: 'MPU : SE-25',
     link: 'https://drive.google.com/file/d/1rYWYrXa1NbiKE6DR1LeaI4nAs0bVyy2v/view?usp=drive_link',
@@ -76,7 +76,7 @@ export const profileCertificates: Certificate[] = [
   },
   {
     id: 6,
-    title: 'Ideathon',
+    title: 'Ideathon — DSPL & CodeTexa',
     issuer: 'DSPL Technologies & Execution Partner CodeTexa',
     date: '21 May 2026',
     link: 'https://drive.google.com/file/d/1Adu9SL40vE53bkhizZoq5Kk2HbplDJVd/view?usp=drive_link',
@@ -84,7 +84,7 @@ export const profileCertificates: Certificate[] = [
   },
   {
     id: 7,
-    title: 'Ideathon',
+    title: 'Ideathon — PIMR Bhopal',
     issuer: 'Prestige Institute of Management and Research, Bhopal',
     date: '21 May 2026',
     link: 'https://drive.google.com/file/d/1JZz5Az0kiZJacrW8diPydnpyouqjKgVP/view?usp=drive_link',

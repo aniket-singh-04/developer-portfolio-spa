@@ -1,5 +1,6 @@
 import { FaDownload } from 'react-icons/fa';
 import type { AnchorHTMLAttributes, ReactNode } from 'react';
+import { getSafeUrl } from '../../utils/safeUrl';
 
 interface ButtonProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
   href?: string;
@@ -20,6 +21,10 @@ export default function Button({
   target,
   ...rest
 }: ButtonProps) {
+  const safeHref = getSafeUrl(href) ?? '#';
+  const requiresRelHardening = target === '_blank' || safeHref.startsWith('http');
+  const computedRel = rel ?? (requiresRelHardening ? 'noopener noreferrer' : undefined);
+
   const base =
     'inline-flex items-center justify-center gap-2.5 font-semibold rounded-xl transition-all duration-300 active:scale-[0.98]';
   const variants: Record<string, string> = {
@@ -33,11 +38,11 @@ export default function Button({
 
   return (
     <a
-      href={href}
+      href={safeHref}
       {...rest}
       download={download}
       target={target}
-      rel={rel ?? (href.startsWith('http') ? 'noopener noreferrer' : undefined)}
+      rel={computedRel}
       className={`${base} ${variants[variant]} ${className ?? ''} focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary-300/30`.trim()}
     >
       {icon ?? (download ? <FaDownload /> : null)}
