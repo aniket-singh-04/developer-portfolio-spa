@@ -11,19 +11,19 @@ const iconMap: Record<string, ReactNode> = {
 
 export default function ProfileFooter() {
   return (
-    <footer className="relative border-t border-surface-200 dark:border-surface-800">
+    <footer className="relative border-t border-surface-200/70 dark:border-white/8">
       <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-primary-500/5 to-transparent" />
 
       <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="flex flex-col items-center justify-between gap-8 md:flex-row">
           <div className="text-center md:text-left">
-            <div className="mb-3 flex items-center justify-center gap-2 md:justify-start">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-linear-to-br from-primary-500 to-accent-500 font-display text-sm font-bold text-white">
+            <div className="mb-3 flex items-center justify-center gap-2.5 md:justify-start">
+              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-linear-to-br from-primary-500 to-accent-500 font-display text-xs font-bold text-white shadow-sm">
                 AS
               </div>
               <span className="font-display text-lg font-bold text-surface-900 dark:text-white">
                 {personalInfo.name.split(' ')[0]}
-                <span className="text-primary-500">.</span>tech
+                <span className="text-accent-500">.</span>tech
               </span>
             </div>
             <p className="max-w-xs text-sm text-surface-500 dark:text-surface-400">
@@ -31,7 +31,7 @@ export default function ProfileFooter() {
             </p>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
             {socialLinks.map((link) => {
               const safeHref = getSafeUrl(link.url) ?? '#';
               const isHttp = safeHref.startsWith('http');
@@ -43,7 +43,7 @@ export default function ProfileFooter() {
                   target={isHttp ? '_blank' : undefined}
                   rel={isHttp ? 'noopener noreferrer' : undefined}
                   aria-label={link.platform}
-                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-surface-200 bg-surface-100 text-surface-500 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-primary-500 hover:bg-primary-500 hover:text-white dark:border-surface-700 dark:bg-surface-800 dark:text-surface-400 dark:hover:border-primary-500 dark:hover:bg-primary-500 dark:hover:text-white"
+                  className="bento-card flex h-10 w-10 items-center justify-center rounded-xl text-surface-600 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary-500/50 hover:text-primary-500 dark:text-surface-300 dark:hover:text-accent-400"
                   title={link.platform}
                 >
                   {iconMap[link.icon]}
@@ -55,19 +55,23 @@ export default function ProfileFooter() {
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="flex items-center gap-2 rounded-xl border border-surface-200 bg-surface-100 px-4 py-2 text-sm font-medium text-surface-600 shadow-sm transition-all duration-200 hover:border-primary-500 hover:bg-primary-500 hover:text-white dark:border-surface-700 dark:bg-surface-800 dark:text-surface-400 dark:hover:border-primary-500 dark:hover:bg-primary-500 dark:hover:text-white"
+            className="bento-card inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold text-surface-700 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary-500/50 hover:text-primary-500 dark:text-surface-200 dark:hover:text-accent-400"
           >
-            <FaArrowUp className="text-xs" />
+            <FaArrowUp className="text-[11px]" />
             Back to top
           </button>
         </div>
 
-        <div className="mt-10 border-t border-surface-200 pt-6 text-center dark:border-surface-800">
-          <p className="flex items-center justify-center gap-1 text-sm text-surface-500 dark:text-surface-400">
+        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-surface-200/70 pt-6 text-xs text-surface-500 dark:border-white/8 dark:text-surface-400 sm:flex-row">
+          <p className="flex items-center gap-1.5">
             © {new Date().getFullYear()} {personalInfo.name}. Built with
-            <FaHeart className="text-xs text-red-500" />
-            using React & TypeScript.
+            <FaHeart className="text-[11px] text-rose-500" />
+            using React &amp; TypeScript.
           </p>
+          <span className="inline-flex items-center gap-2 font-mono text-[11px]">
+            <span className="h-2 w-2 rounded-full bg-emerald-500" />
+            {personalInfo.availability}
+          </span>
         </div>
       </div>
     </footer>

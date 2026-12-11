@@ -5,7 +5,7 @@ import SectionHeading from '../ui/SectionHeading';
 export default function ProfileEducationSection() {
   return (
     <section id="education" className="section-container">
-      <SectionHeading title="Educational Journey" subtitle="Academic background" />
+      <SectionHeading title="Education" subtitle="Academic foundation" />
 
       <div className="relative mx-auto mt-12 max-w-5xl">
         <div className="absolute bottom-6 left-4 top-6 w-0.5 bg-linear-to-b from-primary-500/50 via-accent-500/50 to-primary-500/10 md:left-1/2 md:-translate-x-1/2" />
@@ -21,8 +21,8 @@ export default function ProfileEducationSection() {
                   isEven ? 'md:flex-row-reverse' : ''
                 }`}
               >
-                <div className="absolute left-4 top-6 z-10 flex h-10 w-10 -translate-x-1/2 items-center justify-center rounded-full border-4 border-primary-500 bg-white shadow-[0_0_20px_rgba(0,112,243,0.4)] dark:bg-surface-900 md:left-1/2 md:top-1/2 md:-translate-y-1/2">
-                  <div className="h-3 w-3 rounded-full bg-primary-500" />
+                <div className="absolute left-4 top-6 z-10 flex h-10 w-10 -translate-x-1/2 items-center justify-center rounded-full border-4 border-primary-500 bg-white shadow-[0_0_20px_rgba(59,130,246,0.4)] dark:bg-surface-950 md:left-1/2 md:top-1/2 md:-translate-y-1/2">
+                  <div className="h-2.5 w-2.5 rounded-full bg-accent-400" />
                 </div>
 
                 <div
@@ -30,16 +30,16 @@ export default function ProfileEducationSection() {
                     isEven ? 'md:pl-12 md:pr-0' : 'md:pl-0 md:pr-12'
                   }`}
                 >
-                  <article className="group relative overflow-hidden rounded-2xl border border-surface-200/80 bg-white/90 p-6 shadow-sm backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-primary-400/50 hover:shadow-xl dark:border-surface-800 dark:bg-surface-900/80">
-                    <div className="absolute left-0 top-0 h-1 w-full bg-linear-to-r from-primary-500 to-accent-500 opacity-75 transition-opacity group-hover:opacity-100" />
+                  <article className="bento-card group relative overflow-hidden rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary-400/50">
+                    <div className="absolute left-0 top-0 h-1 w-full bg-linear-to-r from-primary-500 to-accent-400 opacity-75 transition-opacity group-hover:opacity-100" />
 
                     <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                      <span className="inline-block rounded-full border border-primary-500/20 bg-primary-500/10 px-3 py-1 font-mono text-xs font-semibold text-primary-600 dark:text-primary-400">
+                      <span className="inline-block rounded-full border border-primary-500/20 bg-primary-500/10 px-3 py-1 font-mono text-[11px] font-semibold text-primary-600 dark:text-accent-400">
                         {item.duration}
                       </span>
 
                       {item.grade && (
-                        <span className="inline-block rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 font-mono text-xs font-bold text-emerald-600 dark:text-emerald-400">
+                        <span className="inline-block rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
                           {item.grade}
                         </span>
                       )}
@@ -54,7 +54,7 @@ export default function ProfileEducationSection() {
                       <span>{item.institution}</span>
                     </div>
 
-                    <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-accent-600 dark:text-accent-400">
+                    <p className="mb-3 font-mono text-xs font-semibold uppercase tracking-wider text-primary-600 dark:text-accent-400">
                       {item.specialization}
                     </p>
 
