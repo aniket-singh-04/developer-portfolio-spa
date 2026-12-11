@@ -4,22 +4,23 @@ import resumeFile from './Aniket-resume.pdf';
 
 export const personalInfo = {
   name: 'Aniket Singh',
-  title: 'B.Tech Student | Full Stack Developer',
+  title: 'DevOps Engineer | AWS & Cloud Infrastructure | Full Stack Developer',
   tagline:
-    'Building scalable and reliable web applications with modern backend and cloud technologies.',
+    'Automating AWS cloud infrastructure, CI/CD pipelines, and scalable backend systems.',
   summary:
-    "Computer Science student focused on full-stack development, backend engineering, and system design. Building scalable applications with MERN, AWS, and modern software development practices.",
+    'Computer Science undergraduate (AI & ML, 2027) with hands-on experience in AWS cloud infrastructure, Docker containerization, Kubernetes (K3s), CI/CD automation, and Infrastructure as Code (Terraform, Ansible). Built end-to-end DevSecOps pipelines with Jenkins, Trivy, SonarQube, ArgoCD, Prometheus, and Grafana alongside Node.js/TypeScript backend APIs.',
   email: 'aniketsingh.lab@gmail.com',
   phone: '+91 86014 42061',
   location: 'Bhopal, Madhya Pradesh, India',
   resumeLink: resumeFile,
   avatarUrl: avatarImage,
-  availability: 'Open to internships, freelance work, and Full time Job.',
+  availability: 'Open to DevOps, Cloud, SRE & Full-Stack roles',
 };
 
 export const navLinks: NavLink[] = [
   { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
+  { label: 'Experience', href: '#experience' },
   { label: 'Skills', href: '#skills' },
   { label: 'Projects', href: '#projects' },
   { label: 'Education', href: '#education' },
@@ -36,9 +37,9 @@ export const socialLinks: SocialLink[] = [
   },
   {
     platform: 'LinkedIn',
-    url: 'https://www.linkedin.com/in/aniket-singh-9aa4b825b/',
+    url: 'https://www.linkedin.com/in/aniket-s-9aa4b825b/',
     icon: 'FaLinkedin',
-    username: 'Aniket Singh',
+    username: 'aniket-s-9aa4b825b',
   },
   {
     platform: 'Email',

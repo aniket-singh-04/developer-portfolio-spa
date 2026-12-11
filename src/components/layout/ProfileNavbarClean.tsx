@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FaBars, FaMoon, FaSun, FaTimes } from 'react-icons/fa';
+import { FaBars, FaDownload, FaMoon, FaSun, FaTimes } from 'react-icons/fa';
 import { navLinks, personalInfo } from '../../data/personal';
 import { useActiveSection } from '../../hooks/useActiveSection';
 
@@ -25,71 +25,79 @@ export default function ProfileNavbarClean({
 
   return (
     <>
-      <div className="fixed left-0 top-0 z-50 flex h-16 w-full items-center justify-between border-b border-surface-200 bg-white/70 px-4 backdrop-blur-md dark:border-surface-800 dark:bg-surface-900/70 sm:px-6 lg:px-8">
-        <a
-          href="#home"
-          onClick={(event) => {
-            event.preventDefault();
-            handleNavClick('#home');
-          }}
-          className="flex items-center gap-2"
-        >
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-500 font-display text-lg font-bold text-white">
-            AS
+      <header className="fixed left-0 top-0 z-50 h-16 w-full border-b border-surface-200/70 bg-white/80 backdrop-blur-xl dark:border-surface-800/80 dark:bg-surface-950/80">
+        <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+          <a
+            href="#home"
+            onClick={(event) => {
+              event.preventDefault();
+              handleNavClick('#home');
+            }}
+            className="group flex items-center gap-2.5"
+          >
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-linear-to-br from-primary-500 to-accent-500 font-display text-lg font-bold text-white shadow-md shadow-primary-500/20 transition-transform duration-300 group-hover:scale-105">
+              AS
+            </div>
+            <span className="hidden font-display text-lg font-bold text-surface-900 dark:text-white sm:block">
+              {personalInfo.name.split(' ')[0]}
+              <span className="text-primary-500">.</span>tech
+            </span>
+          </a>
+
+          <nav aria-label="Primary navigation" className="hidden items-center gap-1 rounded-full border border-surface-200/80 bg-surface-100/70 p-1 backdrop-blur-md dark:border-surface-800 dark:bg-surface-900/70 lg:flex">
+            {navLinks.map((link) => {
+              const isActive = activeSection === link.href.replace('#', '');
+
+              return (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    handleNavClick(link.href);
+                  }}
+                  className={`relative rounded-full px-3.5 py-1.5 text-sm font-medium transition-all duration-200 ${
+                    isActive
+                      ? 'bg-white text-primary-600 shadow-xs dark:bg-surface-800 dark:text-primary-400'
+                      : 'text-surface-600 hover:text-surface-900 dark:text-surface-400 dark:hover:text-white'
+                  }`}
+                >
+                  {link.label}
+                </a>
+              );
+            })}
+          </nav>
+
+          <div className="flex items-center gap-2.5">
+            <a
+              href={personalInfo.resumeLink}
+              download
+              className="hidden items-center gap-2 rounded-xl border border-primary-500/25 bg-primary-500/10 px-3.5 py-2 text-xs font-semibold text-primary-600 transition-all hover:bg-primary-500 hover:text-white dark:text-primary-400 dark:hover:text-white xl:inline-flex"
+            >
+              <FaDownload className="text-[11px]" />
+              Resume
+            </a>
+
+            <button
+              type="button"
+              onClick={toggleDark}
+              aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-surface-200/80 bg-surface-100/80 transition hover:border-primary-400/50 hover:bg-surface-200 dark:border-surface-800 dark:bg-surface-800/80 dark:hover:bg-surface-700"
+            >
+              {isDark ? <FaSun className="text-amber-400" /> : <FaMoon className="text-primary-500" />}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setIsMobileOpen((open) => !open)}
+              aria-label={isMobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-surface-200/80 bg-surface-100/80 transition hover:bg-surface-200 dark:border-surface-800 dark:bg-surface-800/80 dark:hover:bg-surface-700 lg:hidden"
+            >
+              {isMobileOpen ? <FaTimes /> : <FaBars />}
+            </button>
           </div>
-          <span className="hidden font-display text-lg font-bold text-surface-900 dark:text-white sm:block">
-            {personalInfo.name.split(' ')[0]}
-            <span className="text-primary-500">.</span>tech
-          </span>
-        </a>
-
-        <div className="hidden items-center gap-2 lg:flex">
-          {navLinks.map((link) => {
-            const isActive = activeSection === link.href.replace('#', '');
-
-            return (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={(event) => {
-                  event.preventDefault();
-                  handleNavClick(link.href);
-                }}
-                className={`relative rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
-                  isActive
-                    ? 'text-primary-600 dark:text-primary-400'
-                    : 'text-surface-600 hover:text-surface-900 dark:text-surface-400 dark:hover:text-white'
-                }`}
-              >
-                {link.label}
-                {isActive && (
-                  <div className="absolute bottom-0 left-2 right-2 h-0.5 rounded-full bg-linear-to-r from-primary-500 to-accent-500" />
-                )}
-              </a>
-            );
-          })}
         </div>
-
-        <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={toggleDark}
-            aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-            className="flex h-10 w-10 items-center justify-center rounded-xl bg-surface-100 transition hover:bg-surface-200 dark:bg-surface-800 dark:hover:bg-surface-700"
-          >
-            {isDark ? <FaSun className="text-amber-400" /> : <FaMoon className="text-primary-500" />}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setIsMobileOpen((open) => !open)}
-            aria-label={isMobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="flex h-10 w-10 items-center justify-center rounded-xl bg-surface-100 transition hover:bg-surface-200 dark:bg-surface-800 dark:hover:bg-surface-700 lg:hidden"
-          >
-            {isMobileOpen ? <FaTimes /> : <FaBars />}
-          </button>
-        </div>
-      </div>
+      </header>
 
       <div className="h-16" />
 

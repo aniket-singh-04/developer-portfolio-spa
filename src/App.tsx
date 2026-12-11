@@ -4,6 +4,7 @@ import ProfileScrollProgress from './components/layout/ProfileScrollProgress';
 import ProfileAbout from './components/sections/ProfileAbout';
 import Certificates from './components/sections/Certificates';
 import Contact from './components/sections/Contact';
+import Experience from './components/sections/Experience';
 import ProfileEducationSection from './components/sections/ProfileEducationSection';
 import ProfileHero from './components/sections/ProfileHero';
 import Projects from './components/sections/Projects';
@@ -22,6 +23,7 @@ function App() {
         <main className="grow">
           <ProfileHero />
           <ProfileAbout />
+          <Experience />
           <Skills />
           <Projects />
           <ProfileEducationSection />

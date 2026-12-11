@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { FaArrowUp, FaEnvelope, FaGithub, FaHeart, FaLinkedin } from 'react-icons/fa';
 import { personalInfo, socialLinks } from '../../data/personal';
+import { getSafeUrl } from '../../utils/safeUrl';
 
 const iconMap: Record<string, ReactNode> = {
   FaGithub: <FaGithub />,
@@ -31,18 +32,24 @@ export default function ProfileFooter() {
           </div>
 
           <div className="flex items-center gap-3">
-            {socialLinks.map((link) => (
-              <a
-                key={link.platform}
-                href={link.url}
-                target={link.url.startsWith('http') ? '_blank' : undefined}
-                rel={link.url.startsWith('http') ? 'noopener noreferrer' : undefined}
-                className="flex h-10 w-10 items-center justify-center rounded-xl border border-surface-200 bg-surface-100 text-surface-500 shadow-sm transition-all duration-200 hover:border-primary-500 hover:bg-primary-500 hover:text-white dark:border-surface-700 dark:bg-surface-800 dark:text-surface-400 dark:hover:border-primary-500 dark:hover:bg-primary-500 dark:hover:text-white"
-                title={link.platform}
-              >
-                {iconMap[link.icon]}
-              </a>
-            ))}
+            {socialLinks.map((link) => {
+              const safeHref = getSafeUrl(link.url) ?? '#';
+              const isHttp = safeHref.startsWith('http');
+
+              return (
+                <a
+                  key={link.platform}
+                  href={safeHref}
+                  target={isHttp ? '_blank' : undefined}
+                  rel={isHttp ? 'noopener noreferrer' : undefined}
+                  aria-label={link.platform}
+                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-surface-200 bg-surface-100 text-surface-500 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-primary-500 hover:bg-primary-500 hover:text-white dark:border-surface-700 dark:bg-surface-800 dark:text-surface-400 dark:hover:border-primary-500 dark:hover:bg-primary-500 dark:hover:text-white"
+                  title={link.platform}
+                >
+                  {iconMap[link.icon]}
+                </a>
+              );
+            })}
           </div>
 
           <button

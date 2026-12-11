@@ -15,7 +15,19 @@ export interface Project {
   techStack: string[];
   githubLink?: string;
   liveLink?: string;
-  category: 'ai-ml' | 'fullstack' | 'frontend' | 'backend';
+  category: 'devops' | 'ai-ml' | 'fullstack' | 'frontend' | 'backend';
+}
+
+// ========== Experience ==========
+export interface Experience {
+  id: number;
+  role: string;
+  company: string;
+  location: string;
+  duration: string;
+  employmentType?: string;
+  highlights: string[];
+  techStack?: string[];
 }
 
 // ========== Skills ==========
@@ -51,8 +63,10 @@ export interface Certificate {
   date: string;
   credentialId?: string;
   link?: string;
+  documentUrl?: string;
+  documentFileName?: string;
   image?: string;
-  category: "Frontend Development" | "Backend Development" | "Programming" | "Innovation" | "Web Development" | "Course";
+  category: "Cloud & DevOps" | "Frontend Development" | "Backend Development" | "Programming" | "Innovation" | "Web Development" | "Course";
 }
 
 // ========== Social Links ==========

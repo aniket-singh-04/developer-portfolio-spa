@@ -3,13 +3,13 @@ import type { Education } from '../types';
 export const education: Education[] = [
   {
     id: 1,
-    institution: 'IES College of Technology, Bhopal',
-    degree: "Bachelor of Technology (B.Tech)",
-    specialization: 'Computer Science / Engineering',
-    duration: '2023 — Present',
-    grade: 'Current CGPA: 7.96',
+    institution: 'IES College of Technology, Bhopal (RGPV)',
+    degree: 'Bachelor of Technology (B.Tech)',
+    specialization: 'Computer Science and Engineering (AI & ML)',
+    duration: '2023 — 2027',
+    grade: 'CGPA: 8.13 / 10',
     description:
-      "Pursuing B.Tech with coursework in Data Structures, Algorithms, Web Development. Actively building projects.",
+      'Pursuing B.Tech in CSE (AI & ML) with coursework in Data Structures, Algorithms, Operating Systems, and hands-on focus on AWS, DevOps, and full-stack engineering.',
   },
   {
     id: 2,
