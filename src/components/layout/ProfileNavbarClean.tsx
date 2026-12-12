@@ -72,7 +72,7 @@ export default function ProfileNavbarClean({
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-linear-to-br from-primary-500 to-accent-500 font-display text-sm font-bold text-white shadow-md shadow-primary-500/20 transition-transform duration-300 group-hover:scale-105">
               AS
             </div>
-            <div className="hidden sm:block">
+            <div className="hidden sm:block lg:hidden xl:block">
               <span className="font-display text-base font-bold tracking-tight text-surface-900 dark:text-white">
                 {personalInfo.name.split(' ')[0]}
                 <span className="text-accent-500">.</span>tech
@@ -160,7 +160,7 @@ export default function ProfileNavbarClean({
             className="fixed inset-0 z-40 bg-black/55 backdrop-blur-sm"
           />
 
-          <div className="fixed right-0 top-0 z-50 flex h-full w-76 flex-col justify-between border-l border-surface-200/60 bg-white/95 p-5 shadow-2xl backdrop-blur-2xl dark:border-white/10 dark:bg-surface-950/95">
+          <div className="fixed right-0 top-0 z-50 flex h-full w-[min(20rem,85vw)] flex-col justify-between overflow-y-auto border-l border-surface-200/60 bg-white/95 p-5 shadow-2xl backdrop-blur-2xl dark:border-white/10 dark:bg-surface-950/95">
             <div className="mt-14 flex flex-col gap-1.5">
               {navLinks.map((link) => {
                 const isActive = activeSection === link.href.replace('#', '');

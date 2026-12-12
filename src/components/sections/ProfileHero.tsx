@@ -53,33 +53,33 @@ export default function ProfileHero() {
         <div className="bg-grid absolute inset-0 opacity-65" />
       </div>
 
-      <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
         {/* Left Editorial Copy */}
-        <div className="flex flex-col items-center text-center md:items-start md:text-left lg:col-span-6">
-          <div className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-600 backdrop-blur-md dark:text-emerald-400">
-            <span className="relative flex h-2 w-2">
+        <div className="flex min-w-0 flex-col items-center text-center lg:col-span-6 lg:items-start lg:text-left">
+          <div className="mb-5 inline-flex max-w-full items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-600 backdrop-blur-md dark:text-emerald-400 sm:px-4 sm:text-[11px]">
+            <span className="relative flex h-2 w-2 shrink-0">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
             </span>
-            Cluster Online • {personalInfo.availability}
+            <span className="truncate sm:whitespace-normal">Cluster Online • {personalInfo.availability}</span>
           </div>
 
-          <h1 className="mb-4 font-display text-4xl font-bold leading-[1.06] tracking-tight text-surface-900 dark:text-white sm:text-5xl xl:text-[3.5rem]">
+          <h1 className="mb-4 font-display text-3xl font-bold leading-[1.08] tracking-tight text-surface-900 dark:text-white sm:text-5xl xl:text-[3.5rem]">
             Engineering Cloud{' '}
             <span className="gradient-text animate-gradient">&amp; DevSecOps Systems.</span>
           </h1>
 
-          <p className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-primary-600 dark:text-accent-400 sm:text-sm">
+          <p className="mb-3 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-primary-600 dark:text-accent-400 sm:text-sm sm:tracking-[0.14em]">
             {personalInfo.name} — DevOps &amp; AWS Cloud Engineer
           </p>
 
-          <p className="mb-7 max-w-xl text-base leading-relaxed text-surface-600 dark:text-surface-400 sm:text-lg">
+          <p className="mb-7 max-w-xl text-sm leading-relaxed text-surface-600 dark:text-surface-400 sm:text-lg">
             Automating AWS infrastructure with Terraform &amp; Ansible, shipping GitOps workloads on
             K3s + ArgoCD, and building TypeScript &amp; Node.js backend systems.
           </p>
 
           {/* Optimized Explore Projects + Resume View/Download Group */}
-          <div className="mb-7 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center md:justify-start">
+          <div className="mb-7 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center lg:justify-start">
             <a
               href="#projects"
               onClick={scrollToProjects}
@@ -120,7 +120,7 @@ export default function ProfileHero() {
             )}
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-2.5 md:justify-start">
+          <div className="flex max-w-full flex-wrap items-center justify-center gap-2.5 lg:justify-start">
             <a
               href={githubLink}
               target="_blank"
@@ -141,16 +141,16 @@ export default function ProfileHero() {
             </a>
             <a
               href={safeEmailHref}
-              className="bento-card inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold text-surface-700 transition-all hover:-translate-y-0.5 hover:border-primary-400/50 hover:text-primary-600 dark:text-surface-200 dark:hover:text-accent-400"
+              className="bento-card inline-flex max-w-full items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold text-surface-700 transition-all hover:-translate-y-0.5 hover:border-primary-400/50 hover:text-primary-600 dark:text-surface-200 dark:hover:text-accent-400"
             >
-              <FaEnvelope className="text-xs text-accent-500" />
-              {personalInfo.email}
+              <FaEnvelope className="shrink-0 text-xs text-accent-500" />
+              <span className="truncate">{personalInfo.email}</span>
             </a>
           </div>
         </div>
 
         {/* Right Interactive Cloud Terminal */}
-        <div className="lg:col-span-6">
+        <div className="min-w-0 lg:col-span-6">
           <InteractiveTerminal />
         </div>
       </div>

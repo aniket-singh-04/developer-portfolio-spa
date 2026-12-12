@@ -16,7 +16,7 @@ function App() {
 
   return (
     <>
-      <div className="noise-overlay relative flex min-h-screen flex-col selection:bg-primary-500 selection:text-white">
+      <div className="noise-overlay relative flex min-h-screen flex-col overflow-x-clip selection:bg-primary-500 selection:text-white">
         <ProfileScrollProgress />
         <ProfileNavbarClean isDark={isDark} toggleDark={toggleDark} />
 

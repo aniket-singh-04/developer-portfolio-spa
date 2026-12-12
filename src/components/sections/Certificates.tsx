@@ -20,7 +20,7 @@ import SectionHeading from "../ui/SectionHeading";
 import SpotlightCard from "../ui/SpotlightCard";
 
 const filterButtonClass = (active: boolean) =>
-  `cursor-pointer rounded-xl border px-3.5 py-2 font-mono text-xs font-semibold transition-all duration-200 ${
+  `cursor-pointer rounded-xl border px-3 py-1.5 font-mono text-[11px] font-semibold transition-all duration-200 sm:px-3.5 sm:py-2 sm:text-xs ${
     active
       ? "border-primary-500/60 bg-linear-to-r from-primary-600 to-accent-500 text-white shadow-md shadow-primary-500/20"
       : "bento-card text-surface-600 hover:border-primary-400/50 hover:text-surface-900 dark:text-surface-400 dark:hover:text-white"
@@ -162,7 +162,7 @@ export default function Certificates() {
                       setSelectedCert(cert);
                       setCopiedId(false);
                     }}
-                    className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl p-6 transition-transform duration-300 hover:-translate-y-1 hover:border-primary-400/50"
+                    className="group flex h-full min-w-0 cursor-pointer flex-col overflow-hidden rounded-2xl p-5 transition-transform duration-300 hover:-translate-y-1 hover:border-primary-400/50 sm:p-6"
                   >
                     <div className="absolute left-0 top-0 h-1 w-full bg-linear-to-r from-primary-500 to-accent-400 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
@@ -202,7 +202,7 @@ export default function Certificates() {
                       </div>
                     )}
 
-                    <div className="mt-auto flex items-center justify-between gap-2 border-t border-surface-200/70 pt-4 dark:border-white/8">
+                    <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-surface-200/70 pt-4 dark:border-white/8">
                       <div className="flex items-center gap-2">
                         {safeDocUrl && (
                           <a
@@ -268,7 +268,7 @@ export default function Certificates() {
               className="absolute inset-0 bg-black/70 backdrop-blur-sm"
             />
 
-            <div className="bento-card relative z-10 w-full max-w-lg overflow-hidden rounded-3xl p-6 sm:p-8">
+            <div className="bento-card relative z-10 max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-3xl p-5 sm:p-8">
               <div className="absolute left-0 top-0 h-1 w-full bg-linear-to-r from-primary-500 to-accent-400" />
 
               {/* Top Bar with Prev/Next + Close */}

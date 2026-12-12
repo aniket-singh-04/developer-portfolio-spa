@@ -267,7 +267,7 @@ export default function Projects() {
         return (
           <SpotlightCard className="group mb-8 overflow-hidden rounded-3xl transition-colors hover:border-primary-400/50">
             <div className="grid lg:grid-cols-12">
-              <div className="relative flex flex-col justify-between bg-linear-to-br from-slate-950 via-sky-950 to-slate-900 p-6 text-white sm:p-8 lg:col-span-5">
+              <div className="relative flex min-w-0 flex-col justify-between bg-linear-to-br from-slate-950 via-sky-950 to-slate-900 p-5 text-white sm:p-8 lg:col-span-5">
                 <div className="bg-grid pointer-events-none absolute inset-0 opacity-30" />
 
                 <div className="relative z-10 flex items-center justify-between gap-2">
@@ -286,7 +286,7 @@ export default function Projects() {
                         key={item.step}
                         type="button"
                         onClick={() => setActiveStageIdx(idx)}
-                        className={`flex w-full cursor-pointer items-center justify-between rounded-xl border px-3.5 py-2.5 text-left transition-all ${
+                        className={`flex w-full cursor-pointer flex-col items-start gap-1 rounded-xl border px-3.5 py-2.5 text-left transition-all sm:flex-row sm:items-center sm:justify-between ${
                           isSelected
                             ? 'border-cyan-400/60 bg-cyan-500/15 shadow-md shadow-cyan-500/10'
                             : 'border-white/10 bg-white/5 hover:border-white/25 hover:bg-white/10'
@@ -322,7 +322,7 @@ export default function Projects() {
                 </div>
               </div>
 
-              <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-7">
+              <div className="flex min-w-0 flex-col justify-between p-5 sm:p-8 lg:col-span-7">
                 <div>
                   <div className="mb-3 flex items-center gap-2">
                     <span className="rounded-full border border-primary-500/25 bg-primary-500/10 px-3 py-0.5 font-mono text-[11px] font-semibold text-primary-600 dark:text-accent-400">
@@ -390,7 +390,7 @@ export default function Projects() {
           return (
             <SpotlightCard
               key={project.id}
-              className="group flex h-full w-full flex-col overflow-hidden rounded-2xl transition-transform duration-300 hover:-translate-y-1.5 hover:border-primary-400/50"
+              className="group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-2xl transition-transform duration-300 hover:-translate-y-1.5 hover:border-primary-400/50"
             >
               <div className="relative flex h-44 items-center justify-center overflow-hidden border-b border-surface-200/80 bg-surface-100 dark:border-white/8 dark:bg-surface-900">
                 {project.image ? (
@@ -472,7 +472,7 @@ export default function Projects() {
                   )}
                 </div>
 
-                <div className="mt-auto flex items-center gap-3 border-t border-surface-200/70 pt-4 text-xs font-semibold dark:border-white/8">
+                <div className="mt-auto flex flex-wrap items-center gap-3 border-t border-surface-200/70 pt-4 text-xs font-semibold dark:border-white/8">
                   {safeGithubUrl && (
                     <a
                       href={safeGithubUrl}
@@ -521,7 +521,7 @@ export default function Projects() {
               className="absolute inset-0 bg-black/70 backdrop-blur-sm"
             />
 
-            <div className="bento-card relative z-10 w-full max-w-2xl overflow-hidden rounded-3xl p-6 sm:p-8">
+            <div className="bento-card relative z-10 max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl p-5 sm:p-8">
               <div className="absolute left-0 top-0 h-1 w-full bg-linear-to-r from-primary-500 to-accent-400" />
 
               <button

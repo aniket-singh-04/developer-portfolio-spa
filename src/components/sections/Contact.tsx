@@ -50,8 +50,8 @@ export default function Contact() {
 
       <div className="mx-auto mt-10 grid max-w-5xl gap-6 lg:grid-cols-2">
         {/* Contact Info Bento */}
-        <Reveal delayMs={60}>
-          <SpotlightCard className="h-full overflow-hidden rounded-3xl p-7 sm:p-8">
+        <Reveal delayMs={60} className="min-w-0">
+          <SpotlightCard className="h-full overflow-hidden rounded-3xl p-5 sm:p-8">
           <div className="absolute left-0 top-0 h-1 w-full bg-linear-to-r from-primary-500 to-accent-400" />
           <div className="pointer-events-none absolute -bottom-8 -right-8 text-9xl text-surface-200 opacity-15 dark:text-surface-700">
             <FaPaperPlane />
@@ -152,8 +152,8 @@ export default function Contact() {
         </Reveal>
 
         {/* Quick Actions Bento */}
-        <Reveal delayMs={120}>
-          <SpotlightCard className="flex h-full flex-col justify-between rounded-3xl p-7 sm:p-8">
+        <Reveal delayMs={120} className="min-w-0">
+          <SpotlightCard className="flex h-full flex-col justify-between rounded-3xl p-5 sm:p-8">
           <div>
             <h3 className="mb-3 font-display text-2xl font-bold text-surface-900 dark:text-white">
               Quick Actions
@@ -187,7 +187,7 @@ export default function Contact() {
                     href={safeHref}
                     target={isHttp ? '_blank' : undefined}
                     rel={isHttp ? 'noopener noreferrer' : undefined}
-                    className="group flex items-center justify-between rounded-2xl border border-surface-200/80 bg-surface-50/70 px-4 py-3.5 text-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-primary-400/60 hover:bg-white dark:border-white/8 dark:bg-white/4 dark:hover:bg-white/8"
+                    className="group flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-surface-200/80 bg-surface-50/70 px-4 py-3.5 text-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-primary-400/60 hover:bg-white dark:border-white/8 dark:bg-white/4 dark:hover:bg-white/8"
                   >
                     <span className="flex items-center gap-3 font-semibold text-surface-900 dark:text-white">
                       <span className="text-primary-500 dark:text-accent-400">

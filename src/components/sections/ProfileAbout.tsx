@@ -45,11 +45,11 @@ export default function ProfileAbout() {
         <SectionHeading title="About Me" subtitle="System telemetry & profile" />
       </Reveal>
 
-      <div className="grid gap-5 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-12">
         {/* Bento Tile 1: Portrait HUD Card */}
-        <Reveal className="lg:col-span-5" delayMs={60}>
+        <Reveal className="min-w-0 sm:col-span-2 lg:col-span-5" delayMs={60}>
           <SpotlightCard className="group h-full overflow-hidden rounded-3xl">
-            <div className="relative h-88 w-full sm:h-104 lg:h-full lg:min-h-104">
+            <div className="relative h-80 w-full sm:h-96 lg:h-full lg:min-h-104">
               <img
                 src={personalInfo.avatarUrl}
                 alt={`${personalInfo.name} portrait`}
@@ -85,7 +85,7 @@ export default function ProfileAbout() {
         </Reveal>
 
         {/* Bento Tile 2: Bio & Metrics */}
-        <Reveal className="lg:col-span-7" delayMs={120}>
+        <Reveal className="min-w-0 sm:col-span-2 lg:col-span-7" delayMs={120}>
           <SpotlightCard className="flex h-full flex-col justify-between rounded-3xl p-6 sm:p-8">
             <div>
               <h3 className="mb-4 font-display text-2xl font-bold leading-tight text-surface-900 dark:text-white md:text-3xl">
@@ -132,7 +132,7 @@ export default function ProfileAbout() {
 
         {/* Bento Row 2: 4 Capability Tiles */}
         {highlights.map((item, idx) => (
-          <Reveal key={item.title} className="sm:col-span-1 lg:col-span-3" delayMs={160 + idx * 60}>
+          <Reveal key={item.title} className="min-w-0 sm:col-span-1 lg:col-span-3" delayMs={160 + idx * 60}>
             <SpotlightCard className="group h-full rounded-2xl p-5 transition-transform duration-300 hover:-translate-y-1 hover:border-primary-400/50">
               <div
                 className={`mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl border ${item.badgeBg} transition-transform duration-300 group-hover:scale-110`}

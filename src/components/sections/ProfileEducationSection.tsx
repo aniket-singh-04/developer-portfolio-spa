@@ -49,11 +49,11 @@ export default function ProfileEducationSection() {
                   </div>
 
                   <div
-                    className={`w-full pl-12 md:w-1/2 ${
+                    className={`w-full min-w-0 pl-10 sm:pl-12 md:w-1/2 ${
                       isEven ? 'md:pl-12 md:pr-0' : 'md:pl-0 md:pr-12'
                     }`}
                   >
-                    <SpotlightCard className="group overflow-hidden rounded-2xl p-6 transition-transform duration-300 hover:-translate-y-1 hover:border-primary-400/50">
+                    <SpotlightCard className="group overflow-hidden rounded-2xl p-5 transition-transform duration-300 hover:-translate-y-1 hover:border-primary-400/50 sm:p-6">
                       <div className="absolute left-0 top-0 h-1 w-full bg-linear-to-r from-primary-500 to-accent-400 opacity-75 transition-opacity group-hover:opacity-100" />
 
                       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">

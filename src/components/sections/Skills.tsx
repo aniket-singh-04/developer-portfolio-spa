@@ -6,7 +6,7 @@ import SectionHeading from '../ui/SectionHeading';
 import SpotlightCard from '../ui/SpotlightCard';
 
 const filterButtonClass = (active: boolean) =>
-  `cursor-pointer rounded-xl border px-3.5 py-2 font-mono text-xs font-semibold transition-all duration-200 ${
+  `cursor-pointer rounded-xl border px-3 py-1.5 font-mono text-[11px] font-semibold transition-all duration-200 sm:px-3.5 sm:py-2 sm:text-xs ${
     active
       ? 'border-primary-500/60 bg-linear-to-r from-primary-600 to-accent-500 text-white shadow-md shadow-primary-500/20'
       : 'bento-card text-surface-600 hover:border-primary-400/50 hover:text-surface-900 dark:text-surface-400 dark:hover:text-white'
@@ -139,7 +139,7 @@ export default function Skills() {
             return (
               <SpotlightCard
                 key={category.title}
-                className="group flex h-full flex-col overflow-hidden rounded-2xl transition-transform duration-300 hover:-translate-y-1 hover:border-primary-400/40"
+                className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl transition-transform duration-300 hover:-translate-y-1 hover:border-primary-400/40"
               >
                 <div className={`h-1 w-full bg-linear-to-r ${category.color}`} />
 

@@ -125,14 +125,14 @@ export default function ProfileFooter() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-surface-200/70 pt-6 text-xs text-surface-500 dark:border-white/8 dark:text-surface-400 sm:flex-row">
-          <p className="flex items-center gap-1.5">
+        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-surface-200/70 pt-6 text-center text-xs text-surface-500 dark:border-white/8 dark:text-surface-400 sm:flex-row sm:text-left">
+          <p className="flex flex-wrap items-center justify-center gap-1.5 sm:justify-start">
             © {new Date().getFullYear()} {personalInfo.name}. Built with
             <FaHeart className="text-[11px] text-rose-500" />
             React 19, TypeScript &amp; Tailwind CSS v4.
           </p>
           <span className="inline-flex items-center gap-2 font-mono text-[11px]">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" />
+            <span className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-emerald-500" />
             {personalInfo.availability}
           </span>
         </div>

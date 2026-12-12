@@ -60,7 +60,7 @@ export default function Experience() {
         <div className="mx-auto max-w-5xl space-y-6">
           {experiences.map((exp, idx) => (
             <Reveal key={exp.id} delayMs={idx * 80}>
-              <SpotlightCard className="group overflow-hidden rounded-3xl p-6 sm:p-8">
+              <SpotlightCard className="group overflow-hidden rounded-3xl p-5 sm:p-8">
                 <div className="absolute left-0 top-0 h-1 w-full bg-linear-to-r from-primary-500 to-accent-400" />
 
                 {/* Top Header */}
@@ -101,7 +101,7 @@ export default function Experience() {
 
                 {/* Split Body: Subsystem Matrix + Bullet Log */}
                 <div className="mt-6 grid gap-6 lg:grid-cols-12">
-                  <div className="grid gap-3 sm:grid-cols-2 lg:col-span-7">
+                  <div className="grid min-w-0 gap-3 sm:grid-cols-2 lg:col-span-7">
                     {infrastructureScope.map((scope) => (
                       <div
                         key={scope.tag}
@@ -124,7 +124,7 @@ export default function Experience() {
                     ))}
                   </div>
 
-                  <div className="flex flex-col justify-between rounded-2xl border border-surface-200/80 bg-surface-50/70 p-5 dark:border-white/8 dark:bg-black/25 lg:col-span-5">
+                  <div className="flex min-w-0 flex-col justify-between rounded-2xl border border-surface-200/80 bg-surface-50/70 p-4 sm:p-5 dark:border-white/8 dark:bg-black/25 lg:col-span-5">
                     <div>
                       <div className="mb-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-primary-600 dark:text-accent-400">
                         Verified Deliverables

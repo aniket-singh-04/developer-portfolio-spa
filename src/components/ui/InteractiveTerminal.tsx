@@ -666,17 +666,17 @@ export default function InteractiveTerminal() {
   return (
     <div
       onClick={() => inputRef.current?.focus()}
-      className="relative flex flex-col overflow-hidden rounded-3xl border border-slate-700/70 bg-[#070b14] text-slate-100 shadow-[0_25px_70px_-15px_rgba(6,182,212,0.24)]"
+      className="relative flex w-full min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-700/70 bg-[#070b14] text-slate-100 shadow-[0_25px_70px_-15px_rgba(6,182,212,0.24)] sm:rounded-3xl"
     >
       {/* Top Window Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-slate-900/90 px-4 py-3">
-        <div className="flex items-center gap-2">
-          <span className="h-2.5 w-2.5 rounded-full bg-rose-400" />
-          <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
-          <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
-          <span className="ml-2 inline-flex items-center gap-1.5 font-mono text-[11px] text-slate-400">
-            <FaTerminal className="text-cyan-400" />
-            {SHELL_USER}@{SHELL_HOST}:{cwd}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-slate-900/90 px-3.5 py-2.5 sm:px-4 sm:py-3">
+        <div className="flex min-w-0 items-center gap-2">
+          <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-rose-400" />
+          <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-amber-400" />
+          <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-emerald-400" />
+          <span className="ml-1 inline-flex min-w-0 items-center gap-1.5 truncate font-mono text-[10px] text-slate-400 sm:ml-2 sm:text-[11px]">
+            <FaTerminal className="shrink-0 text-cyan-400" />
+            <span className="truncate">{SHELL_USER}@{SHELL_HOST}:{cwd}</span>
           </span>
         </div>
 
@@ -721,7 +721,7 @@ export default function InteractiveTerminal() {
       {/* Preset Command Chips */}
       <div
         onClick={(e) => e.stopPropagation()}
-        className="flex flex-wrap items-center gap-1.5 border-b border-white/8 bg-slate-900/50 px-4 py-2.5"
+        className="flex flex-wrap items-center gap-1.5 border-b border-white/8 bg-slate-900/50 px-3.5 py-2 sm:px-4 sm:py-2.5"
       >
         <span className="mr-1 font-mono text-[10px] uppercase tracking-wider text-slate-500">
           Run:
@@ -731,7 +731,7 @@ export default function InteractiveTerminal() {
             key={cmd}
             type="button"
             onClick={() => runCommand(cmd)}
-            className="cursor-pointer rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 font-mono text-[11px] font-medium text-cyan-300 transition-colors hover:border-cyan-400/50 hover:bg-cyan-500/15"
+            className="cursor-pointer rounded-lg border border-white/10 bg-white/5 px-2 py-1 font-mono text-[10px] font-medium text-cyan-300 transition-colors hover:border-cyan-400/50 hover:bg-cyan-500/15 sm:px-2.5 sm:text-[11px]"
           >
             {cmd}
           </button>
@@ -741,7 +741,7 @@ export default function InteractiveTerminal() {
       {/* Terminal Output Buffer */}
       <div
         ref={outputRef}
-        className="h-72 space-y-4 overflow-y-auto px-4 py-4 font-mono text-xs leading-relaxed sm:h-80"
+        className="h-64 space-y-4 overflow-x-auto overflow-y-auto px-3.5 py-3.5 font-mono text-[11px] leading-relaxed sm:h-80 sm:px-4 sm:py-4 sm:text-xs"
       >
         {entries.length === 0 && (
           <div className="text-slate-500">
@@ -795,9 +795,11 @@ export default function InteractiveTerminal() {
       {/* Interactive Input Prompt */}
       <form
         onSubmit={handleSubmit}
-        className="flex items-center gap-2 border-t border-white/10 bg-slate-950/90 px-4 py-3 font-mono text-xs"
+        className="flex flex-col items-stretch gap-1.5 border-t border-white/10 bg-slate-950/90 px-3.5 py-3 font-mono text-[11px] sm:flex-row sm:items-center sm:gap-2 sm:px-4 sm:text-xs"
       >
-        <TerminalPrompt ps1={ps1} cwd={cwd} />
+        <div className="max-w-full overflow-x-auto">
+          <TerminalPrompt ps1={ps1} cwd={cwd} />
+        </div>
         <input
           ref={inputRef}
           type="text"
@@ -807,7 +809,7 @@ export default function InteractiveTerminal() {
           onKeyDown={handleKeyDown}
           placeholder="try 'echo $PS1', 'ps1 devops', 'cd projects', or 'help'..."
           aria-label="Interactive DevOps terminal command input"
-          className="min-w-0 flex-1 bg-transparent text-slate-100 placeholder:text-slate-500 focus:outline-none"
+          className="w-full min-w-0 flex-1 bg-transparent text-slate-100 placeholder:text-slate-500 focus:outline-none"
         />
       </form>
     </div>
